@@ -1,130 +1,91 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
- */
-
-import java.io.IOException;
-import java.io.PrintWriter;
-import java.sql.DriverManager;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.sql.*;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
 /**
+ * Sign-up form (register.html) -> stores the user in the "register" table,
+ * then sends them to the login page.
  *
  * @author iiit
  */
 public class register_succ extends HttpServlet {
 
-    /**
-     * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
-     * methods.
-     *
-     * @param request servlet request
-     * @param response servlet response
-     * @throws ServletException if a servlet-specific error occurs
-     * @throws IOException if an I/O error occurs
-     */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException, ClassNotFoundException,SQLException {
-        response.setContentType("text/html;charset=UTF-8");
-    String uname=request.getParameter("uname");
-    String email=request.getParameter("email");
-    String pass=request.getParameter("pass");
-      Class.forName("com.mysql.cj.jdbc.Driver");
-      Connection con =(Connection)DriverManager.getConnection("jdbc:mysql://localhost:3306/se_project","root","iiits123");
-      Statement st1=con.createStatement();
-       
-      // String query="insert into register values('"+uname+"','"+email+"','"+pass+"');";
-      // int status=st1.executeUpdate(query);
-     String query1="select count(*) from register where email='"+email+"';";
-     ResultSet res1=st1.executeQuery(query1);
-     res1.next();
-     int status=0;
-     int count=0;
-     count=res1.getInt(1);
-     if(count==0){
-         String query="insert into register values('"+uname+"','"+email+"','"+pass+"');";
-         status=st1.executeUpdate(query);
-         response.sendRedirect("login.html");
-     }
-     else{
-         
-     }
-     
-    
+            throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
+        String uname = request.getParameter("uname");
+        String email = request.getParameter("email");
+        String pass = request.getParameter("pass");
+        uname = uname == null ? "" : uname.trim();
+        email = email == null ? "" : email.trim();
 
-        try (PrintWriter out = response.getWriter()) {
-            /* TODO output your page here. You may use following sample code. */
-            out.println("<!DOCTYPE html>");
-            out.println("<html>");
-            out.println("<head>");
-            out.println("<title>Servlet register_succ</title>");            
-            out.println("</head>");
-            out.println("<body style=\"background-color:green\" align=\"center\">");
-            if(count!=0){
-                out.println("<h1 style=\"margin-top:200px; margin-left:250px;\" >Email already Exist.Login into the page</h1> <form action=\"login.html\" ><button type=\"submit\" style=\"height:30px; width:100px; margin-left:500px;\" >login</button>");
+        boolean emailTaken;
+        boolean nameTaken;
+        try (Connection con = Db.connect()) {
+            // Usernames must be unique too, because users can log in with either one
+            try (PreparedStatement check = con.prepareStatement(
+                    "SELECT SUM(email = ?), SUM(uname = ?) FROM register WHERE email = ? OR uname = ?")) {
+                check.setString(1, email);
+                check.setString(2, uname);
+                check.setString(3, email);
+                check.setString(4, uname);
+                try (ResultSet rs = check.executeQuery()) {
+                    rs.next();
+                    emailTaken = rs.getInt(1) > 0;
+                    nameTaken = rs.getInt(2) > 0;
+                }
             }
-            
-           
-            out.println("</body>");
-            out.println("</html>");
-            
+            if (!emailTaken && !nameTaken) {
+                try (PreparedStatement insert = con.prepareStatement("INSERT INTO register VALUES (?, ?, ?)")) {
+                    insert.setString(1, uname);
+                    insert.setString(2, email);
+                    insert.setString(3, Passwords.hash(pass));   // never store the plain password
+                    insert.executeUpdate();
+                }
+            }
+        } catch (SQLException e) {
+            throw new ServletException("Could not register user", e);
+        }
+
+        if (emailTaken) {
+            Page.render(response, "Email already registered", true, "envelope-circle-check",
+                    "Email already registered",
+                    "An account with " + email + " already exists. Log in instead, or use a different email.",
+                    null, null,
+                    Page.button("login.html", "Log in", true)
+                    + Page.button("register.html", "Use another email", false));
+        } else if (nameTaken) {
+            Page.render(response, "Username taken", true, "user-xmark",
+                    "Username already taken",
+                    "Someone is already using the username \"" + uname + "\". Please choose a different one.",
+                    null, null,
+                    Page.button("register.html", "Choose another username", true)
+                    + Page.button("login.html", "Log in", false));
+        } else {
+            response.sendRedirect("login.html");
         }
     }
 
-    // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
-    /**
-     * Handles the HTTP <code>GET</code> method.
-     *
-     * @param request servlet request
-     * @param response servlet response
-     * @throws ServletException if a servlet-specific error occurs
-     * @throws IOException if an I/O error occurs
-     */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        try {
-            processRequest(request, response);
-        } catch (ClassNotFoundException ex) {
-            Logger.getLogger(register_succ.class.getName()).log(Level.SEVERE, null, ex);
-        } catch (SQLException ex) {
-            Logger.getLogger(register_succ.class.getName()).log(Level.SEVERE, null, ex);
-        }
+        processRequest(request, response);
     }
 
-    /**
-     * Handles the HTTP <code>POST</code> method.
-     *
-     * @param request servlet request
-     * @param response servlet response
-     * @throws ServletException if a servlet-specific error occurs
-     * @throws IOException if an I/O error occurs
-     */
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        try {
-            processRequest(request, response);
-        } catch (ClassNotFoundException ex) {
-            Logger.getLogger(register_succ.class.getName()).log(Level.SEVERE, null, ex);
-        } catch (SQLException ex) {
-            Logger.getLogger(register_succ.class.getName()).log(Level.SEVERE, null, ex);
-        }
+        processRequest(request, response);
     }
 
-    /**
-     * Returns a short description of the servlet.
-     *
-     * @return a String containing servlet description
-     */
     @Override
     public String getServletInfo() {
-        return "Short description";
-    }// </editor-fold>
-
+        return "User registration";
+    }
 }

@@ -1,130 +1,104 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
- */
-
-import java.io.IOException;
-import java.io.PrintWriter;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.Statement;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.sql.*;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import jakarta.servlet.http.HttpSession;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 /**
+ * Login form (login.html). The user can type either their email or their username.
+ * Success -> starts a session and goes to home.html, failure -> login_failed.html.
  *
  * @author iiit
  */
 public class login_succ extends HttpServlet {
 
-    /**
-     * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
-     * methods.
-     *
-     * @param request servlet request
-     * @param response servlet response
-     * @throws ServletException if a servlet-specific error occurs
-     * @throws IOException if an I/O error occurs
-     */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException, ClassNotFoundException, SQLException {
-        response.setContentType("text/html;charset=UTF-8");
-        String email=request.getParameter("email1");
-         String password=request.getParameter("pass1");
-         Class.forName("com.mysql.cj.jdbc.Driver");                
-         Connection con=(Connection) DriverManager.getConnection("jdbc:mysql://localhost:3306/se_project","root","iiits123");
-         Statement st1=con.createStatement();
-        
-     String query1="select count(*) from register where email='"+email+"';";
-     ResultSet res1=st1.executeQuery(query1);
-     res1.next();
-     int status=0;
-     int count=0;
-     count=res1.getInt(1);
-     if(count!=0){
-         String query2="select count(*) from register where pass='"+password+"';";
-         ResultSet res2=st1.executeQuery(query2);
-         res2.next();
-         status=res2.getInt(1);
-         if(status!=0){
-         response.sendRedirect("home.html");
-         }
-     }
-     else{
-         
-     }
-   
-        try (PrintWriter out = response.getWriter()) {
-            /* TODO output your page here. You may use following sample code. */
-            out.println("<!DOCTYPE html>");
-            out.println("<html>");
-            out.println("<head>");
-            out.println("<title>Servlet login_succ</title>");            
-            out.println("</head>");
-            out.println("<body style=\"background-color:green;\">");
-             if(status==0){
-                out.println("<h1 style=\"margin-top:200px; margin-left:200px; color:white;\" >Email and password are not matched.login again or Register into the page</h1> <form action=\"register.html\" ><button type=\"submit\" style=\"height:30px; width:100px; margin-left:500px;\" >Register</button></form> <form action=\"login.html\" ><br><button type=\"submit\" style=\"height:30px; width:100px; margin-left:500px;\" >Login</button></form> ");
+            throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
+        String login = request.getParameter("email1");     // email or username
+        String password = request.getParameter("pass1");
+        login = login == null ? "" : login.trim();
+
+        // Emails always contain '@'; usernames never do (register.html only allows letters and spaces)
+        String column = login.contains("@") ? "email" : "uname";
+
+        String name = null;
+        String email = null;
+        try (Connection con = Db.connect()) {
+            String stored = null;
+            int matches = 0;
+            try (PreparedStatement st = con.prepareStatement(
+                    "SELECT uname, email, pass FROM register WHERE " + column + " = ? LIMIT 2")) {
+                st.setString(1, login);
+                try (ResultSet rs = st.executeQuery()) {
+                    while (rs.next()) {
+                        matches++;
+                        name = rs.getString(1);
+                        email = rs.getString(2);
+                        stored = rs.getString(3);
+                    }
+                }
             }
-             
-            out.println("</body>");
-            out.println("</html>");
+
+            boolean valid;
+            if (matches != 1) {
+                // No account, or (for old data) two accounts share this username: don't guess which one
+                valid = false;
+            } else if (Passwords.isHashed(stored)) {
+                valid = Passwords.verify(password, stored);
+            } else {
+                // Account created before passwords were hashed: compare once, then upgrade it to a hash.
+                valid = stored != null && stored.equals(password);
+                if (valid) {
+                    try (PreparedStatement up = con.prepareStatement("UPDATE register SET pass = ? WHERE email = ?")) {
+                        up.setString(1, Passwords.hash(password));
+                        up.setString(2, email);
+                        up.executeUpdate();
+                    }
+                }
+            }
+            if (!valid) {
+                name = null;
+            }
+        } catch (SQLException e) {
+            throw new ServletException("Could not check login", e);
         }
+
+        if (name == null) {
+            response.sendRedirect("login_failed.html");
+            return;
+        }
+
+        // New session id on login (prevents session fixation)
+        HttpSession old = request.getSession(false);
+        if (old != null) {
+            old.invalidate();
+        }
+        HttpSession session = request.getSession(true);
+        session.setAttribute(AuthFilter.USER_NAME, name);
+        session.setAttribute(AuthFilter.USER_EMAIL, email);
+        response.sendRedirect("home.html");
     }
 
-    // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
-    /**
-     * Handles the HTTP <code>GET</code> method.
-     *
-     * @param request servlet request
-     * @param response servlet response
-     * @throws ServletException if a servlet-specific error occurs
-     * @throws IOException if an I/O error occurs
-     */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        try {
-            processRequest(request, response);
-        } catch (ClassNotFoundException ex) {
-            Logger.getLogger(login_succ.class.getName()).log(Level.SEVERE, null, ex);
-        } catch (SQLException ex) {
-            Logger.getLogger(login_succ.class.getName()).log(Level.SEVERE, null, ex);
-        }
+        response.sendRedirect("login.html");
     }
 
-    /**
-     * Handles the HTTP <code>POST</code> method.
-     *
-     * @param request servlet request
-     * @param response servlet response
-     * @throws ServletException if a servlet-specific error occurs
-     * @throws IOException if an I/O error occurs
-     */
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        try {
-            processRequest(request, response);
-        } catch (ClassNotFoundException ex) {
-            Logger.getLogger(login_succ.class.getName()).log(Level.SEVERE, null, ex);
-        } catch (SQLException ex) {
-            Logger.getLogger(login_succ.class.getName()).log(Level.SEVERE, null, ex);
-        }
+        processRequest(request, response);
     }
 
-    /**
-     * Returns a short description of the servlet.
-     *
-     * @return a String containing servlet description
-     */
     @Override
     public String getServletInfo() {
-        return "Short description";
-    }// </editor-fold>
-
+        return "Login";
+    }
 }

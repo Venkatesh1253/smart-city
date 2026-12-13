@@ -1,168 +1,217 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
--->
-<html>
-    <head>
-       <head>
-        <title>Madanapalli</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="home.css">
-         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
-    </head>
-    <body>
-        <div class="hero">
-            <video autoplay loop muted plays-inline class="back-video" style="margin-top:500px;">
-                <source src="2.mp4" type="video/mp4">
-            </video>
-            <nav>
-                 <div class="logo">
-                    <img src="logo1.jpeg">
-                    <h1 style="color: black; margin-top:-275px;">MADANAPALLI</h1>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madanapalli · Smart City</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="site-nav" id="siteNav">
+        <div class="container nav-inner">
+            <a href="home.html" class="brand">
+                <img src="logo1.jpeg" alt="Madanapalli logo">
+                <span>MADANAPALLI</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="hospitals.html">Hospitals</a></li>
+                <li><a href="tourism.html">Tourism</a></li>
+                <li><a href="tel:1800121430" class="btn-call"><i class="fa-solid fa-phone"></i> 1800 121 430</a></li>
+                <li class="nav-account">
+                    <span class="nav-user" id="navUser" hidden></span>
+                    <a href="logout" class="nav-logout" title="Log out"><i class="fa-solid fa-right-from-bracket"></i> <span>Log out</span></a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero" id="home">
+        <video class="hero-video" autoplay loop muted playsinline poster="h4.jpg">
+            <source src="2.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <span class="eyebrow eyebrow-light">Welcome to</span>
+            <h1>Madanapalli</h1>
+            <p>Schools, colleges, hospitals and places to visit: everything about our city in one place.</p>
+            <div class="hero-actions">
+                <a href="#services" class="btn-main">Explore the city</a>
+                <a href="tel:1800121430" class="btn-ghost"><i class="fa-solid fa-phone"></i> Helpline</a>
+            </div>
+        </div>
+        <a href="#services" class="scroll-hint" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
+    </header>
+
+    <!-- Quick services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-6 col-lg-3">
+                    <a href="education.html" class="service-card">
+                        <i class="fa-solid fa-school"></i>
+                        <h3>Schools</h3>
+                        <p>Admissions &amp; info</p>
+                    </a>
                 </div>
-                <ul class="links" style="color:black; " >
-                    <li><a href="#home" class="nav-link">Home</a></li>
-                    <li><a href="#hospitals" class="nav-link">Hospitals</a></li>
-                    <li><a href="#education" class="nav-link">Education</a></li>
-                    <li><a href="#tourism" class="nav-link">Tourism</a></li>
-                    <li>
-                        
-                            <button class="login-btn">1800 121 430</button>
-                      
-                    </li>
-                    
-                </ul>
-                
-  <!--  about--> 
-  
-            </nav>
-            
-        </div>
-         
-       
-             <div  class="home">
-                <h1 style="margin-top:450px;" align="center" >MADANAPALLI</h1>
-            
-             </div>
-        
-        
-        <!--education-->
-        <section id="education">
-    <div class="education-section wrapper" >
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-lg-7 col-md-12 mb-lg-0 mb-5" style="margin-top:10px;">
-            <div class="card border-0">
-              <img decoding="async" src="school2.jpeg" class="img-fluid">
+                <div class="col-6 col-lg-3">
+                    <a href="education.html" class="service-card">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <h3>Colleges</h3>
+                        <p>Higher education</p>
+                    </a>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <a href="hospitals.html" class="service-card">
+                        <i class="fa-solid fa-hospital"></i>
+                        <h3>Hospitals</h3>
+                        <p>Book a visit</p>
+                    </a>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <a href="tourism.html" class="service-card">
+                        <i class="fa-solid fa-mountain-sun"></i>
+                        <h3>Tourism</h3>
+                        <p>Places &amp; shopping</p>
+                    </a>
+                </div>
             </div>
-          </div>
-          <div class="col-lg-5 col-md-12 text-sec">
-              <h1 style="color: white; margin-left: 150px;"><b>Schools</b></h1>
-            <p style="color: white;">Schools are the first stage of studying that discipilne us. In a good way that helps your life beautiful. </p>
-            <p style="color: white;">Come and visit our schools
-            <form action="education.html">
-            <button class="main-btn mt-4">See more</button>
-            </form>
-          </div>
         </div>
-      </div>
-      <div class="container education">
-        <div class="row align-items-center">
-          <div class="col-lg-5 col-md-12 text-sec mb-lg-0 mb-5">
-              <h1  style="color: white; margin-left: 120px;"><b>COLLEGES</b></h1>
-            <p style="color: white; ">We pride to say that from our campuses so many students have settled in their life very well. </p>
-            <ul class="list-unstyled py-3">
-              <li>We use higher lecturers for student understanding.</li>
-              <li>Our Campuses are A+ grade colleges.</li>
-            </ul>
-            <form action="education.html">
-            <button class="main-btn mt-4">See more</button>
-            </form>
-          </div>
-          <div class="col-lg-7 col-md-12">
-            <div class="card border-0">
-              <img decoding="async" src="colleges.jpg" class="img-fluid">
+    </section>
+
+    <!-- Education: schools -->
+    <section class="feature" id="education">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <img src="school2.jpeg" class="feature-img" alt="Children studying in a classroom">
+                </div>
+                <div class="col-lg-6">
+                    <span class="eyebrow">Education</span>
+                    <h2>Schools</h2>
+                    <p>Schools are the first stage of learning. They build discipline and the good habits that shape a bright future.</p>
+                    <ul class="check-list">
+                        <li>Trusted public and private schools across the city</li>
+                        <li>Apply for admission online in a few minutes</li>
+                    </ul>
+                    <a href="education.html" class="btn-main">See schools <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
             </div>
-          </div>
         </div>
-          <br>
-      </div>
-    </div>
-  </section>
-        <section id='hospitals'>
-          <div class="container education">
-         <div class="container">
-        <div class="row align-items-center">
-          <div class="col-lg-7 col-md-12 mb-lg-0 mb-5">
-            <div class="card border-0">
-              <img decoding="async" src="hospitalh.jpg" class="img-fluid">
+    </section>
+
+    <!-- Education: colleges -->
+    <section class="feature feature-alt">
+        <div class="container">
+            <div class="row align-items-center g-5 flex-lg-row-reverse">
+                <div class="col-lg-6">
+                    <img src="colleges.jpg" class="feature-img" alt="Graduates throwing caps in the air">
+                </div>
+                <div class="col-lg-6">
+                    <span class="eyebrow">Education</span>
+                    <h2>Colleges</h2>
+                    <p>We are proud that so many students from our campuses have gone on to build successful careers.</p>
+                    <ul class="check-list">
+                        <li>Experienced lecturers focused on student understanding</li>
+                        <li>A+ grade campuses</li>
+                    </ul>
+                    <a href="education.html" class="btn-main">See colleges <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
             </div>
-          </div>
-          <div class="col-lg-5 col-md-12 text-sec">
-              <h1 style="color: black; margin-left: 150px;"><b>Hospitals</b></h1>
-            <p style="color: Black;"> Hospitals are having best quality doctors.best equipment and best services. </p>
-            <p style="color: Black;">COME AND CURE YOUR DIASESES.
-            <form action="hospitals.html">
-            <button class="main-btn mt-4">See more</button>
-            </form>
-          </div>
         </div>
-      </div>
-          </div>
-            <br><br>
-        </section>
-         <section id="tourism">
-    <div class="education-section wrapper">
-      <div class="container education">
-        <div class="row align-items-center">
-          <div class="col-lg-5 col-md-12 text-sec mb-lg-0 mb-5">
-              <h1  style="color: white; margin-left: 120px;"><b>TOURISM</b></h1>
-            <p style="color: white; ">We have best places to visit and also doing shopping </p>
-            <ul class="list-unstyled py-3">
-              <li>We proude to say that we have andhra ooty.....(horsely hills).</li>
-              <li>Our shoppings,malls are first class.</li>
-            </ul>
-            <form action="tourism.html">
-            <button class="main-btn mt-4">See more</button>
-            </form>
-          </div>
-          <div class="col-lg-7 col-md-12">
-            <div class="card border-0">
-              <img decoding="async" src="horse.jpg" class="img-fluid">
+    </section>
+
+    <!-- Hospitals -->
+    <section class="feature" id="hospitals">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <img src="hospitalh.jpg" class="feature-img" alt="Doctor consulting a patient">
+                </div>
+                <div class="col-lg-6">
+                    <span class="eyebrow">Healthcare</span>
+                    <h2>Hospitals</h2>
+                    <p>Our hospitals offer qualified doctors, modern equipment and caring service.</p>
+                    <ul class="check-list">
+                        <li>Multi-speciality, eye and neuro care</li>
+                        <li>Register a patient visit online</li>
+                    </ul>
+                    <a href="hospitals.html" class="btn-main">See hospitals <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
-        <br>
-    </div>
-  </section>
-        <br>
-   
-        
-       <br>
-   <footer id="footer">
-    <div class="footer pt-5"  style="margin-top:-70px; margin-left: 450px;">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-6 text-center">
-            <div class="footer-social pb-4 text-center">
-              <a href="#"><i class="fab fa-facebook-f" style='margin-left: 20px;'></i></a>
-              <a href="#"><i class="fab fa-twitter" style='margin-left: 20px;'s></i></a>
-              <a href="#"><i class="fab fa-youtube" style='margin-left: 20px;'></i></a>
-              <a href="#"><i class="fab fa-dribbble" style='margin-left: 20px;'></i></a>
-              <a href="#"><i class="fab fa-linkedin" style='margin-left: 20px;'></i></a>
-              <a href="#"><i class="fab fa-instagram" style='margin-left: 20px;'></i></a>
+    </section>
+
+    <!-- Tourism -->
+    <section class="feature feature-alt" id="tourism">
+        <div class="container">
+            <div class="row align-items-center g-5 flex-lg-row-reverse">
+                <div class="col-lg-6">
+                    <img src="horse.jpg" class="feature-img" alt="Green hills and a winding road">
+                </div>
+                <div class="col-lg-6">
+                    <span class="eyebrow">Tourism</span>
+                    <h2>Places to visit</h2>
+                    <p>From scenic hill stations to busy markets, there is plenty to see and do.</p>
+                    <ul class="check-list">
+                        <li>Horsley Hills, the "Ooty of Andhra"</li>
+                        <li>First-class shopping and malls</li>
+                    </ul>
+                    <a href="tourism.html" class="btn-main">Explore tourism <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
             </div>
-          </div>
-        
         </div>
-      </div>
-    </div>
-  </footer>
-    
-    </body>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <a href="#home" class="brand brand-light">
+                        <img src="logo1.jpeg" alt="">
+                        <span>MADANAPALLI</span>
+                    </a>
+                    <p class="footer-text">Your guide to education, healthcare and tourism in Madanapalli.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="education.html">Education</a></li>
+                        <li><a href="hospitals.html">Hospitals</a></li>
+                        <li><a href="tourism.html">Tourism</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:1800121430"><i class="fa-solid fa-phone"></i> 1800 121 430</a></li>
+                        <li><i class="fa-solid fa-location-dot"></i> Madanapalli, Andhra Pradesh</li>
+                    </ul>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">© Madanapalli Smart City</div>
+        </div>
+    </footer>
+
+    <script src="site.js"></script>
+</body>
 </html>

@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app version="6.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
+
+    <display-name>Smart City Madanapalli</display-name>
+
+    <!-- ===== Login required for the city pages and the forms ===== -->
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/home.html</url-pattern>
+        <url-pattern>/education.html</url-pattern>
+        <url-pattern>/hospitals.html</url-pattern>
+        <url-pattern>/tourism.html</url-pattern>
+        <url-pattern>/education</url-pattern>
+        <url-pattern>/colleges</url-pattern>
+        <url-pattern>/hospital</url-pattern>
+    </filter-mapping>
+
+    <!-- ===== Servlets ===== -->
     <servlet>
         <servlet-name>register_succ</servlet-name>
         <servlet-class>register_succ</servlet-class>
@@ -7,6 +27,14 @@
     <servlet>
         <servlet-name>login_succ</servlet-name>
         <servlet-class>login_succ</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>logout</servlet-name>
+        <servlet-class>logout</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>me</servlet-name>
+        <servlet-class>me</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>education</servlet-name>
@@ -17,17 +45,10 @@
         <servlet-class>colleges</servlet-class>
     </servlet>
     <servlet>
-        <servlet-name>hospitals</servlet-name>
-        <servlet-class>hospitals</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>hospitalsa</servlet-name>
-        <servlet-class>hospitalsa</servlet-class>
-    </servlet>
-    <servlet>
         <servlet-name>hospital</servlet-name>
         <servlet-class>hospital</servlet-class>
     </servlet>
+
     <servlet-mapping>
         <servlet-name>register_succ</servlet-name>
         <url-pattern>/register_succ</url-pattern>
@@ -35,6 +56,14 @@
     <servlet-mapping>
         <servlet-name>login_succ</servlet-name>
         <url-pattern>/login_succ</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>logout</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>me</servlet-name>
+        <url-pattern>/me</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>education</servlet-name>
@@ -45,15 +74,33 @@
         <url-pattern>/colleges</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
-        <servlet-name>hospitals</servlet-name>
-        <url-pattern>/hospitals</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>hospitalsa</servlet-name>
-        <url-pattern>/hospitalsa</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
         <servlet-name>hospital</servlet-name>
         <url-pattern>/hospital</url-pattern>
     </servlet-mapping>
+
+    <!-- ===== Sessions & pages ===== -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error.html</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error.html</location>
+    </error-page>
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/error.html</location>
+    </error-page>
 </web-app>

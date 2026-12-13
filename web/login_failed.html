@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login failed · Madanapalli</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="site.css">
+    <style>
+        .alert-icon {
+            width: 72px; height: 72px; margin: 0 auto 20px;
+            display: grid; place-items: center; border-radius: 50%;
+            font-size: 30px; color: #ff6b6b;
+            background: rgba(255, 107, 107, .15); border: 2px solid rgba(255, 107, 107, .55);
+        }
+        .auth-card { text-align: center; }
+        .divider { display: flex; align-items: center; gap: 12px; margin: 14px 0; font-size: .8rem; color: rgba(255, 255, 255, .6); }
+        .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, .25); }
+        .btn-auth { display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; }
+        .btn-auth.secondary { color: #fff; background: transparent; border: 2px solid rgba(255, 255, 255, .45); box-shadow: none; }
+        .btn-auth.secondary:hover { background: rgba(255, 255, 255, .12); }
+    </style>
+</head>
+<body class="auth-page">
+    <main class="auth-card" role="alert">
+        <div class="alert-icon"><i class="fa-solid fa-lock"></i></div>
+        <h1>Login failed</h1>
+        <p class="sub">The email/username or password you entered doesn't match our records. Please check your details and try again.</p>
+
+        <a class="btn-auth" href="login.html"><i class="fa-solid fa-arrow-rotate-left"></i> Try again</a>
+        <div class="divider">New to Smart City?</div>
+        <a class="btn-auth secondary" href="register.html"><i class="fa-solid fa-user-plus"></i> Create an account</a>
+
+        <p class="auth-switch"><a href="index.html"><i class="fa-solid fa-house"></i> Back to start</a></p>
+    </main>
+</body>
+</html>

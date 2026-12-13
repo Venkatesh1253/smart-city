@@ -1,0 +1,8 @@
+# Editor / IDE
+.vscode/
+.metals/
+.idea/
+nbproject/private/
+
+# Build output
+dist/

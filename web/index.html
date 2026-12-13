@@ -1,31 +1,60 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
--->
-<html>
-       <head>
-        <title>Smart city madanapalle</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" type="text/css" href="index.css">
-	<link href="https://fonts.googleapis.com/css?family=Josefin+Sans&display=swap" rel="stylesheet">
-	  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
-    </head>
-    <body>
-        <header style="background-image: url('h4.jpg');">
-	<main>
-		<section>
-			<h3>Welcome To Madanapalli</h3>
-			<h1>DO COME & VISIT <span class="change_content"> </span> <span style="margin-top: -10px;"> | </span> </h1>
-			<p>"Horsely Hills the ooty of Andhra Pradesh...."</p>
-			<form action="">
-			<a href="login.html" class="btntwo">signup here</a>
-		</form>
-		</section>
-	</main>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart City Madanapalli</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css">
+    <style>
+        .landing { min-height: 100vh; }
+        .rotator { color: var(--accent); display: inline-block; min-width: 1ch; transition: opacity .3s; }
+        .rotator.fade { opacity: 0; }
+        .landing h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); }
+    </style>
+</head>
+<body>
+    <nav class="site-nav" id="siteNav">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">
+                <img src="logo1.jpeg" alt="Madanapalli logo">
+                <span>MADANAPALLI</span>
+            </a>
+        </div>
+    </nav>
 
+    <header class="hero landing">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <span class="eyebrow eyebrow-light">Welcome to Madanapalli</span>
+            <h1>Do come &amp; visit<br><span class="rotator" id="rotator">Horsley Hills</span></h1>
+            <p>"Horsley Hills, the Ooty of Andhra Pradesh"</p>
+            <div class="hero-actions">
+                <a href="register.html" class="btn-main"><i class="fa-solid fa-user-plus"></i> Sign up</a>
+                <a href="login.html" class="btn-ghost"><i class="fa-solid fa-right-to-bracket"></i> Log in</a>
+            </div>
+        </div>
+    </header>
 
-</header>
-    </body>
+    <script src="site.js"></script>
+    <script>
+        // Rotating words (same list as the original landing page)
+        const words = ['Horsley Hills', 'our tourism', 'our schools', 'our hospitals', 'our parks', 'Madanapalli'];
+        const el = document.getElementById('rotator');
+        let i = 0;
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setInterval(() => {
+                el.classList.add('fade');
+                setTimeout(() => {
+                    i = (i + 1) % words.length;
+                    el.textContent = words[i];
+                    el.classList.remove('fade');
+                }, 300);
+            }, 2200);
+        }
+    </script>
+</body>
 </html>
